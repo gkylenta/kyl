@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Buat Kamu</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid #ff4d6d;
+        }
+        h1 { color: #ff4d6d; font-size: 24px; }
+        .buttons { margin-top: 30px; position: relative; height: 60px; width: 300px; }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 15px;
+            border: none;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+        #btnYes { background-color: #ff4d6d; color: white; }
+        #btnNo { background-color: #888; color: white; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hai Cantik! ❤️<br>Hari Sabtu besok mau jalan<br>bareng aku nggak?</h1>
+        <div class="buttons">
+            <button id="btnYes" onclick="alert('Yay! Makasih ya, nanti aku jemput jam 7! 🥰')">Mau banget!</button>
+            <button id="btnNo">Enggak</button>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+
+        // Logika agar tombol No lari saat kursor mendekat
+        btnNo.addEventListener('mouseover', moveButton);
+        btnNo.addEventListener('touchstart', moveButton);
+
+        function moveButton() {
+            // Menghitung batas agar tidak lari keluar layar browser
+            const maxX = window.innerWidth - btnNo.offsetWidth;
+            const maxY = window.innerHeight - btnNo.offsetHeight;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            btnNo.style.left = newX + 'px';
+            btnNo.style.top = newY + 'px';
+        }
+    </script>
+
+</body>
+</html>
